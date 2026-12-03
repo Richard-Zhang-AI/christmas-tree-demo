@@ -2,13 +2,43 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/christmas-tree-demo/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>christmas-tree</title>
-    <script type="module" crossorigin src="/christmas-tree-demo/assets/index-BGSrFiys.js"></script>
-    <link rel="stylesheet" crossorigin href="/christmas-tree-demo/assets/index-Dtn62Xmo.css">
+    <title>3D Christmas Tree</title>
+    <style>
+      body { margin: 0; background: #000300; }
+      #root { width: 100%; }
+      .tree-message {
+        box-sizing: border-box;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: grid;
+        place-content: center;
+        padding: 24px;
+        text-align: center;
+        color: #ffe492;
+        background: #000300;
+        font: 16px/1.5 system-ui, sans-serif;
+      }
+      .tree-message span { font-size: 58px; }
+    </style>
+    <script type="module" crossorigin src="/christmas-tree-demo/assets/index-CNOq-N6X.js"></script>
+    <link rel="stylesheet" crossorigin href="/christmas-tree-demo/assets/index-8Kyo2-55.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="tree-message" role="status">
+        <span aria-hidden="true">🎄</span>
+        <p>Loading the 3D Christmas tree…</p>
+        <noscript>Enable JavaScript to open the interactive tree.</noscript>
+      </main>
+    </div>
+    <script>
+      window.addEventListener('error', (event) => {
+        if (event.target instanceof HTMLScriptElement && event.target.type === 'module') {
+          const message = document.querySelector('#root .tree-message p');
+          if (message) message.textContent = 'The 3D scene could not load. Refresh the page to try again.';
+        }
+      }, true);
+    </script>
   </body>
 </html>
